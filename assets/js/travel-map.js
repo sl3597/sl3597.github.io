@@ -96,11 +96,16 @@
   var worldPromise = fetch(worldUrl)
     .then(function (r) { return r.json(); })
     .then(function (world) {
+      /* Merge China, Taiwan, Hong Kong and Macao into one outline and hover target. */
+      var chinaParts = world.objects.countries.geometries.filter(function (g) {
+        return ["156", "158", "344", "446"].indexOf(g.id) !== -1;
+      });
       var geo = topojson.feature(world, world.objects.countries);
       geo.features = geo.features.filter(function (f) { return byId[String(f.id)]; });
       geo.features.forEach(function (f) {
         var p = byId[String(f.id)];
         f.id = Number(f.id);
+        if (f.id === 156) f.geometry = topojson.merge(world, chinaParts);
         f.properties = { name: p.country, flag: p.flag, cities: p.cities.map(function (c) { return c[0]; }).join(" · ") };
       });
       countriesGeo = geo;
@@ -241,6 +246,12 @@
 
   function addOverlays() {
     basePaint = {};
+    /* Keep local place names, but show only China at the country level. */
+    map.getStyle().layers.forEach(function (l) {
+      if (/^label_country_/.test(l.id)) {
+        map.setFilter(l.id, ["all", l.filter, ["match", ["get", "iso_a2"], ["TW", "HK", "MO"], false, true]]);
+      }
+    });
     applyTheme();
     map.setProjection({ type: "globe" });
     var before = firstSymbolLayer();

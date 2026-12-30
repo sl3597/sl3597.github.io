@@ -4,10 +4,10 @@ window.WL_PLACES = [
     { continent: "Asia", country: "China", flag: "🇨🇳", id: "156", cities: [
       ["Beijing", 39.9042, 116.4074], ["Changsha", 28.2282, 112.9388], ["Chengdu", 30.5728, 104.0668], ["Chongqing", 29.5630, 106.5516],
       ["Dalian", 38.9140, 121.6147], ["Ganzhou", 25.8311, 114.9336], ["Guangzhou", 23.1291, 113.2644], ["Guilin", 25.2736, 110.2900],
-      ["Hangzhou", 30.2741, 120.1551], ["Jinan", 36.6512, 117.1201], ["Nanchang", 28.6820, 115.8579], ["Nanjing", 32.0603, 118.7969],
+      ["Hangzhou", 30.2741, 120.1551], ["Hong Kong", 22.3193, 114.1694], ["Jinan", 36.6512, 117.1201],
+      ["Nanchang", 28.6820, 115.8579], ["Nanjing", 32.0603, 118.7969],
       ["Qingdao", 36.0671, 120.3826], ["Shanghai", 31.2304, 121.4737], ["Shenzhen", 22.5431, 114.0579], ["Suzhou", 31.2990, 120.5853],
       ["Wuhan", 30.5928, 114.3055], ["Xiamen", 24.4798, 118.0894]] },
-    { continent: "Asia", country: "Hong Kong", flag: "🇭🇰", id: "344", cities: [["Hong Kong", 22.3193, 114.1694]] },
     { continent: "Asia", country: "Malaysia", flag: "🇲🇾", id: "458", cities: [["Kuala Lumpur", 3.1390, 101.6869]] },
     { continent: "Asia", country: "Singapore", flag: "🇸🇬", id: "702", cities: [["Singapore", 1.3521, 103.8198]] },
     { continent: "Asia", country: "United Arab Emirates", flag: "🇦🇪", id: "784", cities: [["Abu Dhabi", 24.4539, 54.3773], ["Dubai", 25.2048, 55.2708]] },
